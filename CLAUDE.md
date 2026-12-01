@@ -9,7 +9,8 @@ One Vite + React 19 + TypeScript + Tailwind 3 single-page site, assembled from t
 ## Structure
 - `src/App.tsx` — stacks the sections in order
 - `src/components/hero/` — Section 1: animated hero diagram
-- `src/components/intro/` — Section 1b: intro video
+- `src/components/videohero/VideoHero.tsx` — Section 0: full-screen muted looping background video (`HERO_VIDEO_SRC`/`HERO_VIDEO_POSTER` in `media.ts`) with the AI Safety Research logo (`src/assets/logo/`) top-left. Overlay text not added yet (marked by a comment in the file).
+- `src/components/intro/` — Section 1b: the AI-safety question paragraph plus `IntroSequence.tsx`, a scroll-triggered animation: traditional IT diagram (`src/assets/intro/traditional-it-systems.svg`, inlined; its query/response paths are drawn by element id) → "And then there is this!" → hardware board and software stack side by side. Timings are constants at the top of the file. The old intro video was removed.
 - `src/config/media.ts` — every externally hosted media URL (ImageKit). Add new ones here, never inline.
 - `src/components/inside/` — Section 2: "Inside the Machine" episode list + the software walkthrough (`episode/SoftwareExplorer.tsx`, framer-motion diagram engine in `diagram/`). Wrapped in `.theme-inside`, which scopes its Inter/Newsreader fonts, navy background and heading styles.
 - `src/components/hardware/` — Section 3 / Episode 01: interactive GB200 board explainer (TypeScript port). Board SVG is `src/assets/hardware/gb200-board.svg`; topics, hotspot geometry and colors are in `board.ts`; CSS is `hardware.css`, every rule scoped under `.hw-section`. Rendered from `InsideTheMachine` when an episode has `"view": "hardware"` in `episodes.json` (outside `.theme-inside`).

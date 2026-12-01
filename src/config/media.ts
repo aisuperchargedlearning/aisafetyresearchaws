@@ -1,7 +1,12 @@
 // All externally hosted media (ImageKit) lives here so URLs are changed in one place.
 const IMAGEKIT_BASE = 'https://ik.imagekit.io/a7tech/NVIDIA%20GB200%20AUDIO%20Hardware%20Topics%20Nov%2017%20';
 
-export const INTRO_VIDEO_SRC = `${IMAGEKIT_BASE}/IntrovideostartofsequenceNnov18Small.mp4`;
+// Background video at the very top of the site (the path of a prompt from the user to the datacenter).
+// Leave HERO_VIDEO_SRC empty until the file is uploaded; the section falls back to a dark background.
+export const HERO_VIDEO_SRC =
+  'https://ik.imagekit.io/a7tech/Prompttodatacentervideo/Video%20of%20prompt%20to%20data%20centersmall.mp4';
+export const HERO_VIDEO_POSTER = '';
+
 
 // Narration for the hardware explainer, keyed by topic id (see src/components/hardware/board.ts).
 // All 10 topics now have narration. A topic with no URL would show "Audio coming soon".
